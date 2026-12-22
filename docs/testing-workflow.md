@@ -1,28 +1,41 @@
-# Testing workflow
+# Testing workflow, validation and challenges
 
-The intended application is to position a keyboard-testing mechanism at defined locations on a keyboard and support repeatable actuation tests.
+## Tests and demonstrations recorded in the internship report
 
-## Proposed test sequence
+The report and daily record describe a progression from individual motor tests to integrated XY movement:
 
-1. Secure and align the keyboard in a repeatable fixture.
-2. Establish the X and Y home references.
-3. Move the carriage to a defined test position.
-4. Trigger the keyboard actuation mechanism.
-5. Record the key position and observed response.
-6. Repeat across the selected key positions.
-7. Review missed actuations, positioning variation and mechanical anomalies.
+- Stepper motor and driver connection checks.
+- Forward, backward, left and right movement.
+- Coordinate-based movement and shape routines, including square, triangle, circle and hexagon paths.
+- Frontend/backend integration over UART.
+- Addition and demonstration of a home position.
+- Final demonstration of XYLO using a PC interface and membrane keyboards.
 
-## Measurements to collect
+The report also describes row-wise, corner/diagonal and grid-based keyboard test patterns. These are reported project outcomes, not automated test results included as machine-readable data in this repository.
 
-| Metric | How to validate |
-|---|---|
-| X/Y travel | Measure usable travel on each axis |
-| Position repeatability | Return to the same point over repeated cycles |
-| Steps per mm | Calibrate against measured carriage displacement |
-| Missed steps | Compare commanded motion with physical position |
-| Key actuation | Confirm the intended key is pressed and released |
-| Cycle consistency | Repeat the same test sequence and compare outcomes |
+## Recommended reproducible validation sequence
 
-## Current status
+1. Inspect wiring, motor coil pairs, supply polarity and common ground with power disconnected.
+2. Verify the STM32 pin map against the selected CubeMX configuration.
+3. Test STEP and DIR logic without driving the mechanical assembly.
+4. Verify driver current and microstep settings against the motor and driver documentation.
+5. Test each axis separately at low speed with clear travel space.
+6. Verify direction, step count and repeatability over a measured distance.
+7. Validate homing switches and travel limits before enabling longer movements.
+8. Test serial commands and feedback using a documented command table.
+9. Only then test keyboard positioning and key actuation.
 
-The committed firmware demonstrates a programmed two-motor movement sequence. It does not yet include homing, limit-switch safety, calibrated coordinates, key-actuation sensing or automated pass/fail reporting. Those should be added and validated before describing the prototype as a fully automated keyboard tester.
+## Challenges documented during the internship
+
+The internship report records several practical issues:
+
+- UART communication problems caused by baud-rate, serial-setting and wiring mismatches.
+- Selecting a suitable driver for the NEMA 17 motors and sourcing a suitable power supply.
+- Belt alignment and tension affecting smooth movement and causing missed steps.
+- Incorrect motor coil-pair connections producing unexpected motor behaviour.
+- Software issues involving direction logic, delays and step sequences.
+- Coordination and task overlap before the team divided responsibilities into hardware and software sub-teams.
+
+## Engineering lessons
+
+The report emphasizes debugging hardware and software together, validating individual modules before integration, maintaining clean power distribution, using limit switches for homing and keeping daily technical records. These remain useful practices when continuing the prototype.
